@@ -13,12 +13,38 @@ a.card{display:block;padding:18px 20px;margin-bottom:12px;border:1px solid #3840
 a.card:hover,a.card:focus-visible{border-color:#ff5d3a;outline:none}
 a.card b{display:block;font-size:18px}
 a.card span{color:#9aa5b1;font-size:14px}
+.server{padding:18px 20px;margin-bottom:12px;border:1px solid #38404a;border-radius:12px;background:#20252b}
+.server b{display:block;font-size:18px}
+.server .addr{font:15px ui-monospace,Consolas,monospace;color:#9aa5b1;margin:2px 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #38404a;background:#2a3038;color:#e9edf1;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.go{background:#ff5d3a;border-color:#ff5d3a;color:#1a0b06}
+.btn:hover,.btn:focus-visible{border-color:#e9edf1;outline:none}
+.note{font-size:13px;color:#9aa5b1;margin:12px 0 0}
 </style>
 </head>
 <body>
 <main>
   <h1>johnrey.dev</h1>
+  <div class="server">
+    <b>Abiotic Factor server</b>
+    <div class="addr" id="addr">24.237.14.230:7779</div>
+    <div class="btns">
+      <a class="btn go" href="steam://connect/24.237.14.230:7779">Join on Steam</a>
+      <button class="btn" id="copy" type="button">Copy address</button>
+      <a class="btn" href="steam://run/427410">Launch game</a>
+    </div>
+    <p class="note">If Join doesn't drop you straight in, launch the game, open the server browser and use Direct Connect with the address above.</p>
+  </div>
   <a class="card" href="/ABFCalc/"><b>Abiotic Factor Power Planner</b><span>Wire batteries, plug strips and devices and check if your base stays lit until 6 AM.</span></a>
 </main>
+<script>
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget,t=document.getElementById('addr').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied!'}
+  catch{const r=document.createRange();r.selectNodeContents(document.getElementById('addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'}
+  setTimeout(()=>b.textContent='Copy address',2000);
+});
+</script>
 </body>
 </html>
