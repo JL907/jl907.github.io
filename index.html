@@ -15,7 +15,11 @@ a.card b{display:block;font-size:18px}
 a.card span{color:#9aa5b1;font-size:14px}
 .server{padding:18px 20px;margin-bottom:12px;border:1px solid #38404a;border-radius:12px;background:#20252b}
 .server b{display:block;font-size:18px}
-.server .addr{font:15px ui-monospace,Consolas,monospace;color:#9aa5b1;margin:2px 0 14px}
+.rows{display:grid;gap:8px;margin:12px 0 14px}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid #38404a;border-radius:8px;background:#16191d}
+.lbl{font-size:13px;color:#9aa5b1}
+.row code{font:17px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.btn.cp{min-height:36px;padding:0 14px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #38404a;background:#2a3038;color:#e9edf1;font:600 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn.go{background:#ff5d3a;border-color:#ff5d3a;color:#1a0b06}
@@ -28,22 +32,22 @@ a.card span{color:#9aa5b1;font-size:14px}
   <h1>johnrey.dev</h1>
   <div class="server">
     <b>Abiotic Factor server</b>
-    <div class="addr" id="addr">24.237.14.230:7779</div>
-    <div class="btns">
-      <button class="btn go" id="copy" type="button">Copy address</button>
-      <a class="btn" href="steam://run/427410">Launch game</a>
+    <div class="rows">
+      <div class="row"><span class="lbl">IP</span><code id="ip">24.237.14.230</code><button class="btn cp" type="button" data-copy="ip">Copy</button></div>
+      <div class="row"><span class="lbl">Port</span><code id="port">7779</code><button class="btn cp" type="button" data-copy="port">Copy</button></div>
     </div>
-    <p class="note">To join: copy the address, launch the game, open the server browser and choose Direct Connect, then paste it in.</p>
+    <div class="btns"><a class="btn go" href="steam://run/427410">Launch game</a></div>
+    <p class="note">To join: in the game, open Join a Server → Direct Connect → IP Address tab, then paste the IP and the port into their own boxes.</p>
   </div>
   <a class="card" href="/ABFCalc/"><b>Abiotic Factor Power Planner</b><span>Wire batteries, plug strips and devices and check if your base stays lit until 6 AM.</span></a>
 </main>
 <script>
-document.getElementById('copy').addEventListener('click',async e=>{
-  const b=e.currentTarget,t=document.getElementById('addr').textContent;
-  try{await navigator.clipboard.writeText(t);b.textContent='Copied!'}
-  catch{const r=document.createRange();r.selectNodeContents(document.getElementById('addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'}
-  setTimeout(()=>b.textContent='Copy address',2000);
-});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const el=document.getElementById(b.dataset.copy);
+  try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied!'}
+  catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C'}
+  setTimeout(()=>b.textContent='Copy',1800);
+}));
 </script>
 </body>
 </html>
